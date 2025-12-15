@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Growth Advocates - Sustainable Growth, Vibrant Neighborhoods</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Design System */
+        :root {
+            /* Primary Colors */
+            --chico-green: #3A7D44;
+            --chico-green-dark: #2F6336;
+            --civic-blue: #2B5F8F;
+            --civic-blue-dark: #1F4568;
+            --earth-tone: #8B6F47;
+
+            /* Secondary Colors */
+            --sky-blue: #5FA8D3;
+            --meadow-green: #7FB069;
+            --harvest-gold: #F5A623;
+
+            /* Neutral Colors */
+            --charcoal: #2C3E50;
+            --slate-gray: #6C7A89;
+            --light-gray: #ECF0F1;
+            --white: #FFFFFF;
+
+            /* Typography */
+            --font-primary: 'Source Sans Pro', sans-serif;
+            --font-secondary: 'Merriweather', serif;
+
+            /* Spacing */
+            --section-spacing: 80px;
+            --card-padding: 24px;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--charcoal);
+            background-color: var(--white);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--chico-green);
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--civic-blue);
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+        }
+
+        h4 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 1.5em;
+            max-width: 680px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .container-wide {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        .nav {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--light-gray);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-placeholder {
+            width: 240px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--chico-green) 0%, var(--civic-blue) 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 12px;
+            text-align: center;
+            padding: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--civic-blue);
+            text-decoration: underline;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            font-family: var(--font-primary);
+        }
+
+        .btn-primary {
+            background-color: var(--chico-green);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--chico-green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(58, 125, 68, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--civic-blue);
+            border: 2px solid var(--civic-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--civic-blue);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            margin-bottom: var(--section-spacing);
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--chico-green) 0%, var(--civic-blue) 50%, var(--sky-blue) 100%);
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        .hero-image-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                repeating-linear-gradient(45deg, var(--chico-green) 0px, var(--chico-green) 10px, transparent 10px, transparent 20px),
+                repeating-linear-gradient(-45deg, var(--civic-blue) 0px, var(--civic-blue) 10px, transparent 10px, transparent 20px),
+                linear-gradient(to bottom, var(--sky-blue), var(--meadow-green));
+            z-index: 0;
+        }
+
+        .hero-placeholder-text {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--charcoal);
+            text-align: center;
+            max-width: 400px;
+            font-size: 14px;
+            border: 2px dashed var(--slate-gray);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: var(--white);
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 48px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 32px;
+            color: var(--white);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: var(--section-spacing);
+        }
+
+        .section-alt {
+            background-color: var(--light-gray);
+            padding: var(--section-spacing) 0;
+            margin-bottom: var(--section-spacing);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header p {
+            margin: 0 auto;
+            color: var(--slate-gray);
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: var(--card-padding);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 1px solid var(--light-gray);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            padding: 8px;
+            color: var(--white);
+        }
+
+        .card-icon.housing {
+            background: linear-gradient(135deg, var(--chico-green), var(--meadow-green));
+        }
+
+        .card-icon.transportation {
+            background: linear-gradient(135deg, var(--civic-blue), var(--sky-blue));
+        }
+
+        .card-icon.environment {
+            background: linear-gradient(135deg, var(--meadow-green), var(--chico-green));
+        }
+
+        .card-icon.community {
+            background: linear-gradient(135deg, var(--earth-tone), var(--harvest-gold));
+        }
+
+        .card-icon.growth {
+            background: linear-gradient(135deg, var(--civic-blue), var(--chico-green));
+        }
+
+        .card-icon.economic {
+            background: linear-gradient(135deg, var(--harvest-gold), var(--earth-tone));
+        }
+
+        /* Image Placeholders */
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--sky-blue), var(--civic-blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);
+        }
+
+        .image-placeholder-text {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--charcoal);
+            text-align: center;
+            z-index: 1;
+            border: 1px dashed var(--slate-gray);
+        }
+
+        /* Quote Block */
+        .quote-block {
+            background-color: var(--white);
+            border-left: 4px solid var(--chico-green);
+            padding: 32px 40px;
+            margin: 48px 0;
+            font-family: var(--font-secondary);
+            font-size: 20px;
+            font-style: italic;
+            color: var(--charcoal);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--chico-green), var(--civic-blue));
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: var(--section-spacing);
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            color: var(--white);
+            margin: 0 auto 32px;
+            font-size: 18px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background-color: var(--white);
+            color: var(--chico-green);
+        }
+
+        .btn-white:hover {
+            background-color: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-white {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline-white:hover {
+            background-color: var(--white);
+            color: var(--chico-green);
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .news-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--earth-tone), var(--harvest-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .news-image.event {
+            background: linear-gradient(135deg, var(--chico-green), var(--meadow-green));
+        }
+
+        .news-image.article {
+            background: linear-gradient(135deg, var(--civic-blue), var(--sky-blue));
+        }
+
+        .news-content {
+            padding: var(--card-padding);
+        }
+
+        .news-meta {
+            font-size: 14px;
+            color: var(--slate-gray);
+            margin-bottom: 8px;
+        }
+
+        .news-content h4 {
+            margin-bottom: 12px;
+        }
+
+        .news-content p {
+            font-size: 16px;
+            color: var(--slate-gray);
+            margin-bottom: 16px;
+        }
+
+        .read-more {
+            color: var(--civic-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--charcoal);
+            color: var(--light-gray);
+            padding: 60px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer h4 {
+            color: var(--white);
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer a:hover {
+            color: var(--meadow-green);
+            text-decoration: underline;
+        }
+
+        .land-acknowledgment {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+            border-left: 4px solid var(--earth-tone);
+        }
+
+        .land-acknowledgment p {
+            color: var(--light-gray);
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--meadow-green);
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+
+        /* Accessibility */
+        :focus {
+            outline: 3px solid var(--harvest-gold);
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--chico-green);
+            color: var(--white);
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="container-wide">
+            <div class="nav-container">
+                <div class="logo-placeholder" role="img" aria-label="Smart Growth Advocates logo placeholder">
+                    SMART GROWTH<br>ADVOCATES LOGO
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#issues">Issues</a></li>
+                    <li><a href="#get-involved">Get Involved</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#news">News</a></li>
+                    <li><a href="#donate" class="btn btn-primary">Donate</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" role="banner">
+        <div class="hero-image-placeholder" role="img" aria-label="Hero image placeholder">
+            <div class="hero-placeholder-text">
+                IMAGE: Wide shot of downtown Chico's walkable streetscape with diverse people walking, biking, and gathering in a vibrant mixed-use neighborhood
+            </div>
+        </div>
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Building a Chico Where Everyone Can Thrive</h1>
+                <p>We're advocating for sustainable growth that protects our natural resources, creates vibrant neighborhoods, and ensures a livable future for all residents.</p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="#get-involved" class="btn btn-white">Get Involved</a>
+                    <a href="#about" class="btn btn-outline-white">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <main id="main-content">
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Mission</h2>
+                    <p>Smart Growth Advocates supports fiscally responsible growth that protects natural resources, preserves agricultural lands, and creates vibrant, walkable neighborhoods for current and future residents.</p>
+                </div>
+
+                <div class="quote-block">
+                    "We believe that thoughtful, community-centered development creates stronger neighborhoods, a healthier environment, and a more prosperous future for everyone in Chico."
+                </div>
+            </div>
+        </section>
+
+        <!-- Focus Areas Section -->
+        <section class="section-alt" id="issues">
+            <div class="container-wide">
+                <div class="section-header">
+                    <h2>What We Advocate For</h2>
+                    <p>Our work focuses on six key areas that make Chico a more livable community for all</p>
+                </div>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <div class="card-icon housing" role="img" aria-label="Housing icon placeholder">
+                            ICON: Diverse housing types
+                        </div>
+                        <h3>Housing Diversity & Affordability</h3>
+                        <p>Promoting a range of housing options including apartments, townhomes, and accessory dwelling units to ensure homes for everyone in our community.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon transportation" role="img" aria-label="Transportation icon placeholder">
+                            ICON: Bicycle and pedestrian
+                        </div>
+                        <h3>Transportation & Connectivity</h3>
+                        <p>Advocating for safe, accessible streets and pathways that make walking, biking, and transit viable options for all residents.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon environment" role="img" aria-label="Environment icon placeholder">
+                            ICON: Trees and nature
+                        </div>
+                        <h3>Environmental Stewardship</h3>
+                        <p>Protecting Chico's natural resources, open spaces, and agricultural heritage while promoting sustainable development practices.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon community" role="img" aria-label="Community icon placeholder">
+                            ICON: People gathering
+                        </div>
+                        <h3>Community & Engagement</h3>
+                        <p>Ensuring residents have a voice in planning decisions and fostering inclusive, welcoming neighborhoods for all.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon growth" role="img" aria-label="Compact growth icon placeholder">
+                            ICON: City boundary map
+                        </div>
+                        <h3>Compact, Sustainable Growth</h3>
+                        <p>Supporting infill development and responsible growth within city limits to reduce sprawl and protect farmland.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon economic" role="img" aria-label="Economic vitality icon placeholder">
+                            ICON: Local business
+                        </div>
+                        <h3>Economic Vitality</h3>
+                        <p>Building vibrant, mixed-use neighborhoods that support local businesses and create opportunities for all residents.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section" id="get-involved">
+            <div class="container">
+                <h2>Join Us in Building a Better Chico</h2>
+                <p>Your voice matters. Together, we can create a more livable, sustainable, and equitable community.</p>
+                <div class="cta-buttons">
+                    <a href="#newsletter" class="btn btn-white">Sign Up for Updates</a>
+                    <a href="#volunteer" class="btn btn-outline-white">Volunteer</a>
+                    <a href="#donate" class="btn btn-outline-white">Donate</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- News & Events Section -->
+        <section class="section" id="news">
+            <div class="container-wide">
+                <div class="section-header">
+                    <h2>Latest News & Events</h2>
+                    <p>Stay informed about smart growth issues and upcoming opportunities to get involved</p>
+                </div>
+
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-image" role="img" aria-label="News image placeholder">
+                            <div class="image-placeholder-text">
+                                IMAGE: Chico City Council meeting or public hearing
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">News • 3 days ago</div>
+                            <h4>New Housing Policy Advances Community Goals</h4>
+                            <p>City Council approves measures to encourage diverse housing options in downtown neighborhoods.</p>
+                            <a href="#" class="read-more">Read full article →</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image event" role="img" aria-label="Event image placeholder">
+                            <div class="image-placeholder-text">
+                                IMAGE: Community members at planning workshop
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">Event • Next Tuesday, 6:30 PM</div>
+                            <h4>Community Workshop: Chico's Future</h4>
+                            <p>Join us for an interactive discussion on sustainable growth strategies and neighborhood planning.</p>
+                            <a href="#" class="read-more">Register for event →</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image article" role="img" aria-label="Blog post image placeholder">
+                            <div class="image-placeholder-text">
+                                IMAGE: Bike lane or pedestrian pathway in Chico
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">Blog Post • 1 week ago</div>
+                            <h4>Why Walkable Neighborhoods Matter</h4>
+                            <p>Exploring the connection between community design, public health, and environmental sustainability.</p>
+                            <a href="#" class="read-more">Read more →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container-wide">
+            <div class="land-acknowledgment">
+                <p><strong>Land Acknowledgment:</strong> We acknowledge that Chico is located on the traditional territory of the Mechoopda people, who are the original occupants of this land and have a distinctive relationship to the land, flora, fauna, and waters of this region.</p>
+            </div>
+
+            <div class="footer-grid">
+                <div>
+                    <h4>About Smart Growth Advocates</h4>
+                    <p style="font-size: 14px; line-height: 1.6;">A non-partisan advocacy organization working for sustainable growth and vibrant neighborhoods in Chico, California.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="Facebook">F</a>
+                        <a href="#" class="social-icon" aria-label="Twitter">T</a>
+                        <a href="#" class="social-icon" aria-label="Instagram">I</a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn">L</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#issues">Our Issues</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#news">News & Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Get Involved</h4>
+                    <ul>
+                        <li><a href="#volunteer">Volunteer</a></li>
+                        <li><a href="#donate">Donate</a></li>
+                        <li><a href="#newsletter">Newsletter</a></li>
+                        <li><a href="#events">Upcoming Events</a></li>
+                        <li><a href="#action">Take Action</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Contact</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;">
+                            <strong>Email:</strong><br>
+                            <a href="mailto:contact@smartgrowthadvocates.org">contact@smartgrowthadvocates.org</a>
+                        </li>
+                        <li style="margin-bottom: 8px;">
+                            <strong>Website:</strong><br>
+                            <a href="https://smartgrowthadvocates.org">smartgrowthadvocates.org</a>
+                        </li>
+                        <li>
+                            <strong>Newsletter/Blog:</strong><br>
+                            <a href="https://news.smartgrowthadvocates.org">news.smartgrowthadvocates.org</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Smart Growth Advocates. All rights reserved. | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms of Use</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
